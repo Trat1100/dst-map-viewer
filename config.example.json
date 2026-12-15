@@ -1,0 +1,8 @@
+{
+  "cluster_dir": "",
+  "port": 8765,
+  "auto_refresh": true,
+  "wiki_lookups": true,
+  "extra_world_folders": [],
+  "game_dir": ""
+}

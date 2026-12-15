@@ -1,0 +1,21 @@
+# Your own data — never committed
+config.json
+data/
+exports/
+gamedata/
+tests/validation_output.txt
+tests/validation_results.json
+TESTING_REPORT.md
+
+# Art extracted from your own copy of the game (Klei's assets stay local)
+web/public/icons/
+
+# Build / tooling
+.venv/
+__pycache__/
+*.pyc
+web/node_modules/
+web/tsconfig.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
