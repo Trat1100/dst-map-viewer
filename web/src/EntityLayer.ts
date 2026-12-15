@@ -340,10 +340,14 @@ export class EntityOverlay extends L.Layer {
     if (zoom >= 4) {
       ctx.font = "16px 'Stint Ultra Condensed', 'Arial Narrow', sans-serif";
       ctx.textAlign = "center";
+      const placed: [number, number, number, number][] = [];
       for (const h of hits) {
         const e = h.ents![0];
         if (h.kind !== "entity" || !["landmark", "boss", "cave_entrance", "wormhole", "player"].includes(e.category)) continue;
         const label = st.prefabLabels[st.prefabNames[e.pi]];
+        const w = ctx.measureText(label).width, x0 = h.px - w / 2, y0 = h.py + h.r;
+        if (placed.some(([a, b, c, d]) => x0 < c && x0 + w > a && y0 < d && y0 + 15 > b)) continue; // no overlapping labels
+        placed.push([x0, y0, x0 + w, y0 + 15]);
         ctx.lineWidth = 3;
         ctx.strokeStyle = "rgba(0,0,0,0.8)";
         ctx.strokeText(label, h.px, h.py + h.r + 12);

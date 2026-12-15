@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api, fmtTime } from "../api";
 import type { Ctx } from "../App";
 import type { Status } from "../types";
+import { privacyOn, setPrivacy } from "../privacy";
 
 const SEASON_ICON: Record<string, string> = { autumn: "🍂", winter: "❄", spring: "🌧", summer: "☀" };
 
@@ -114,8 +115,8 @@ export function TopRight(props: {
             <code> Documents\Klei\DoNotStarveTogether\&lt;id&gt;\Cluster_1</code>. Dedicated-server and modded worlds work too. Saves are only read.
           </div>
           <div className="wm-title">Worlds on this PC</div>
-          {clusters.map((c) => (
-            <div key={c.path} className={`wm-row ${c.current ? "current" : ""}`} onClick={() => !c.current && open(c.path)} title={c.path}>
+          {clusters.map((c, i) => (
+            <div key={c.path + i} className={`wm-row ${c.current ? "current" : ""}`} onClick={() => !c.current && open("#" + i)} title={c.path}>
               <div>
                 <b>{c.name}</b> <span className="muted small">{c.folder}</span>
                 <div className="muted small">
@@ -126,6 +127,9 @@ export function TopRight(props: {
             </div>
           ))}
           {!clusters.length && <div className="muted small">Looking for worlds…</div>}
+          <label className="wm-privacy" title="Replaces world names, your Windows user name, Klei account and player ids everywhere — for screenshots and streaming">
+            <input type="checkbox" checked={privacyOn()} onChange={(e) => setPrivacy(e.target.checked)} /> Hide world &amp; player names (privacy mode)
+          </label>
         </div>
       )}
     </div>

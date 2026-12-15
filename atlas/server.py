@@ -120,12 +120,48 @@ def worlds():
     return {"current": cur, "clusters": out}
 
 
+@app.get("/api/private_terms")
+def private_terms():
+    """Personal strings the UI masks in privacy mode: world names, account/user folders, player ids."""
+    import os
+    import re as _re
+    terms = {}
+    for c in list_clusters():
+        num = _re.sub(r"\D", "", c.get("folder") or "")
+        if c.get("name"):
+            terms[c["name"]] = f"World {num or len(terms) + 1}"
+        par = c.get("parent") or ""
+        if len(par) >= 5 and par not in ("DoNotStarveTogether", "DoNotStarveTogetherBetaBranch", "Klei"):
+            terms[par] = "klei-account"
+    try:
+        m = meta()
+        if m.get("cluster_name") and m["cluster_name"] not in terms:
+            terms[m["cluster_name"]] = "My World"
+    except Exception:  # noqa: BLE001
+        pass
+    for u in {Path.home().name, os.environ.get("USERNAME", ""), os.environ.get("USER", "")}:
+        if len(u) >= 3:
+            terms[u] = "you"
+    try:
+        for (props,) in db().execute("SELECT props FROM entities WHERE category='player'"):
+            f = (json.loads(props or "{}") or {}).get("player_save_folder")
+            if f and len(f) >= 4:
+                terms[f] = "player"
+    except Exception:  # noqa: BLE001
+        pass
+    return sorted(terms.items(), key=lambda kv: -len(kv[0]))
+
+
 class WorldSelect(BaseModel):
     path: str
 
 
 def resolve_cluster_path(raw: str) -> Path:
-    """Accept a cluster folder, a shard folder inside it, or a file inside the save."""
+    """Accept a cluster folder, a shard folder inside it, a file inside the save, or "#n" (n-th listed world)."""
+    if raw.startswith("#") and raw[1:].isdigit():
+        cl = list_clusters()
+        if int(raw[1:]) < len(cl):
+            return Path(cl[int(raw[1:])]["path"])
     p = Path(raw.strip().strip('"')).expanduser()
     for cand in [p, *p.parents][:6]:
         if cand.is_dir() and cluster_info(cand):

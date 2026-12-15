@@ -344,4 +344,6 @@ def build(verbose=True):
 
 
 if __name__ == "__main__":
+    if GAME_DIR is None:
+        raise SystemExit("Don't Starve Together install not found. Run `python -m atlas.setup` or set game_dir in config.json.")
     build()

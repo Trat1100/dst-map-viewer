@@ -1,9 +1,10 @@
 import type { EntityDetail, Marker, SearchResponse, Status, WorldInfo } from "./types";
+import { maskText } from "./privacy";
 
 async function j<T>(url: string, init?: RequestInit): Promise<T> {
   const r = await fetch(url, init);
-  if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
-  return r.json();
+  if (!r.ok) throw new Error(`${r.status} ${await maskText(await r.text())}`);
+  return JSON.parse(await maskText(await r.text()));
 }
 
 export const api = {

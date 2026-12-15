@@ -7,6 +7,8 @@ Point it at any DST world, whether vanilla, custom worldgen or modded. It reads 
 styled after the game, with every saved object on it. You can search, filter, inspect, measure and export it all
 without launching the game.
 
+![Close-up of a world: Pig King, turf textures and every saved object](docs/screenshots/closeup.jpg)
+
 * 🗺 **Real terrain** from the save's tile grid, drawn with the game's own minimap textures. Icons are the game's own minimap and inventory art.
 * ☀⛏ **Surface + Caves**. One click switches between them. Sinkholes link to their stairs and back
   (*Go down ⬇ / Go up ⬆*). Wormholes and Big Tentacle pairs are linked too.
@@ -15,8 +17,8 @@ without launching the game.
 * 🧭 **Info panel** for every object: coordinates, biome, ground type, saved properties, container contents and a wiki link.
 * 👑 **Bosses tab** shows what is in the world, what has only a spawner, and what lives in the other shard.
 * 📏 Measure tool, nearest-things search, heatmaps, stats, custom markers, CSV/JSON export, PNG export and share links.
-* 🔄 **Auto-update**: when DST saves, the map refreshes itself. Opening another world takes about 3 seconds.
-  Terrain tiles are rendered on demand.
+* 🔄 **Auto-update**: when DST saves, the map refreshes itself. Opening another world takes a few seconds.
+* 🙈 **Privacy mode** hides world names, your user name and account ids, which is useful for screenshots and streaming.
 * 🔒 **Local and read-only**. Saves are copied before they are read. The site listens on 127.0.0.1 only, and nothing is uploaded.
 
 > This is a **snapshot** viewer. It shows the world as of the last save DST wrote (start of each day / server shutdown),
@@ -24,33 +26,76 @@ without launching the game.
 
 ---
 
-## Install (Windows)
+## Install: one double-click (Windows)
 
-1. Install **Python 3.10+** from [python.org](https://www.python.org/downloads/) and tick *"Add python.exe to PATH"*.
-2. Download this repository (green **Code** button → *Download ZIP*) and unzip it anywhere.
-3. Double-click **`Install.bat`**. It sets up Python packages, extracts the icons and textures it needs from
-   **your own** DST install (read-only), and imports your most recently saved world.
-4. Double-click **`Start-Atlas.bat`**. The viewer opens at **http://localhost:8765**.
+1. **Download**: click the green **Code** button at the top of this page → **Download ZIP**, then unzip it anywhere
+   (for example on your Desktop).
+2. **Double-click `Start-Map-Viewer.bat`**.
 
-The web front-end is pre-built in `web/dist`. Node.js is only needed if you change the front-end code.
+That's it. The first start takes 1–3 minutes and does everything by itself:
+* installs Python for your user account if you don't have it (through Windows' own `winget`)
+* sets up a private Python environment inside the folder (nothing is installed system-wide)
+* finds your Don't Starve Together install through Steam. If it can't, it asks you to paste the game folder
+  (Steam → right-click the game → *Manage* → *Browse local files*)
+* extracts the map textures and icons from **your own** copy of the game (read-only)
+* reads your most recently played world and opens the map in your browser
+
+After that, `Start-Map-Viewer.bat` opens the map in a few seconds. Close its window to stop the viewer.
+
+> Windows may show *"Windows protected your PC"* for a downloaded .bat file. Click **More info → Run anyway**.
+> The script is plain text: open it in Notepad to see exactly what it does.
 
 ### Linux / macOS
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp config.example.json config.json
-.venv/bin/python -m atlas.gamedata     # extract icons/textures from your DST install
-.venv/bin/python -m atlas.build        # import the newest world
-.venv/bin/python -m atlas              # start the viewer
+sh start.sh
 ```
-The Steam library is found automatically (`~/.steam`, `~/.local/share/Steam`, Flatpak, `~/Library/Application Support/Steam`).
-If it is not found, set `"game_dir"` in `config.json`.
+You need Python 3.10+. The Steam library is found automatically (`~/.steam`, `~/.local/share/Steam`, Flatpak,
+`~/Library/Application Support/Steam`). If it is not found, setup asks for the game folder.
 
-## Opening worlds
+---
 
-Click the **world name** in the top-right card:
-* Every world on your PC is listed (Documents\Klei\DoNotStarveTogether, OneDrive, beta branch, dedicated servers in `~/.klei`). Click one to open it.
-* Or paste any path: a `Cluster_N` folder, its `Master`/`Caves` folder, or a file inside it. Dedicated-server
-  clusters and copied backups work too. Extra folders to scan can be added to `"extra_world_folders"` in `config.json`.
+## Screenshots
+
+*(Taken in privacy mode, so world names show as "World N".)*
+
+**The whole world:** biomes, set pieces, bosses, wormhole links (pink) and cave entrances.
+![Surface overview](docs/screenshots/surface.jpg)
+
+**The Caves:** Ruins, Atrium, Archive, Lunar Grotto, mushtree forests. Switch with ☀ Surface / ⛏ Caves at the top right.
+![Caves overview](docs/screenshots/caves.jpg)
+
+**Search as you type:** names, aliases, typos, plurals, coordinates (`120, -340`).
+![Search suggestions](docs/screenshots/search-suggestions.jpg)
+
+**Search results:** every match is highlighted and the map fits them. *▼ list locations* lists each one with coordinates.
+![Search results](docs/screenshots/search-results.jpg)
+
+**Search reaches the other shard:** typing *ancient guardian* on the Surface jumps into the Caves' Labyrinth.
+![Search into the Caves](docs/screenshots/search-caves.jpg)
+
+**Info panel:** click any icon. Sinkholes show where they lead, with a **Go down ⬇** button to their stairs in the Caves.
+![Info panel](docs/screenshots/info-panel.jpg)
+
+**Bosses:** what is saved in the world, which spawn structures exist, and what lives in the other shard.
+![Bosses tab](docs/screenshots/bosses.jpg)
+
+**Layers:** turn categories, biome names, borders and links on or off, and change the icon size.
+![Layers](docs/screenshots/layers.jpg)
+
+---
+
+## Switching maps (opening another world)
+
+![Open a world](docs/screenshots/open-world.jpg)
+
+1. Click the **world name** in the top-right card (here *World 4 ▾*).
+2. Pick any world from **Worlds on this PC**. All your DST worlds are listed: normal, OneDrive, beta branch, and
+   dedicated servers in `~/.klei`.
+3. **Or paste a folder path** and press **Open**. This can be a `Cluster_N` folder, its `Master` / `Caves` folder, or any
+   file inside it. Copied backups, dedicated-server clusters and worlds from friends work too.
+
+The map switches in a few seconds and remembers your choice for next time. Use **☀ Surface / ⛏ Caves** to change shard.
+Tick **Hide world & player names** at the bottom of that menu for privacy mode, or open the page with `?private=1`.
 
 Custom and modded worlds work because everything is read from the save itself: tiles, worldgen rooms and objects.
 Objects added by mods appear in the *Modded* category under their prefab name.
@@ -59,8 +104,8 @@ Objects added by mods appear in the *Modded* category under their prefab name.
 
 | Script | What it does |
 |---|---|
-| `Install.bat` | One-time setup: Python venv, packages, asset extraction, first import. |
-| `Start-Atlas.bat` | Starts the viewer at http://localhost:8765 (or the next free port). Close the window to stop it. |
+| `Start-Map-Viewer.bat` | **The only one you need.** First run: full setup. After that: starts the viewer at http://localhost:8765 (or the next free port). |
+| `start.sh` | The same for Linux / macOS. |
 | `Refresh-World.bat` | Re-imports the newest save by hand. The viewer also does this automatically. |
 | `Export-Maps.bat` | Writes full-world 8K and 16K PNG maps for each shard to `exports\`. |
 
@@ -100,7 +145,7 @@ FastAPI (atlas/server.py, 127.0.0.1) ◄── React + Leaflet + canvas overlay 
 ## Data and assets
 
 * **No game assets or world data are in this repository.** Icons and textures are extracted on your PC from your own
-  copy of the game into `web/public/icons` and `data/`. Both are git-ignored.
+  copy of the game into `web/public/icons` and `data/`. Both are git-ignored. (The screenshots in `docs/` show game art for illustration only.)
 * Your markers live in `data/user.db`, stored per world, and are never touched by refreshes.
 
 ## Tests

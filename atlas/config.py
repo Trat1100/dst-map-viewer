@@ -147,13 +147,16 @@ def cluster_dir():
 
 
 def game_version():
-    v = GAME_DIR / "version.txt"
-    return v.read_text().strip() if v.exists() else "unknown"
+    v = GAME_DIR / "version.txt" if GAME_DIR else None
+    return v.read_text().strip() if v and v.exists() else "unknown"
 
 
 def port():
     return int(_cfg().get("port", 8765))
 
 
-GAME_DIR = find_game_dir()
+try:
+    GAME_DIR = find_game_dir()
+except FileNotFoundError:  # only asset extraction needs it; `python -m atlas.setup` asks for it
+    GAME_DIR = None
 DATA_DIR = ROOT / "data"
