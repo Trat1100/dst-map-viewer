@@ -102,7 +102,7 @@ export function TopBar(p: Props) {
             ref={input}
             value={q}
             spellCheck={false}
-            placeholder={`Search ${shard === "Master" ? "the world" : "the caves"} — Walrus Camp, Ruins, gold, 120, -340…`}
+            placeholder={shard === "Master" ? "Search the world — Walrus Camp, Pig King, gold, 120, -340…" : "Search the caves — Ruins, Ancient Guardian, light bulbs, 120, -340…"}
             onChange={(e) => setQ(e.target.value)}
             onFocus={() => setFocus(true)}
             onBlur={() => window.setTimeout(() => setFocus(false), 150)}
